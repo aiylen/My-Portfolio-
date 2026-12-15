@@ -366,10 +366,76 @@
   .footer-social a:hover{ color: var(--gold-bright); }
   .back-top{ font-family: var(--font-mono); font-size:12px; color: var(--stone); }
   .back-top:hover{ color: var(--gold-bright); }
+  .kbd-hint{ font-family: var(--font-mono); font-size:12px; color: var(--stone); background:none; border:1px solid var(--line); border-radius:4px; padding:6px 10px; transition: all .3s var(--ease); }
+  .kbd-hint:hover{ color: var(--gold-bright); border-color: var(--gold-dim); }
+
+  /* ============ TOP PROGRESS ============ */
+  #top-progress{ position:fixed; top:0; left:0; height:2px; width:100%; z-index:80; transform-origin:0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--gold-dim), var(--gold-bright)); pointer-events:none; }
+
+  /* ============ CUSTOM CURSOR ============ */
+  .cursor-dot, .cursor-ring{ position:fixed; top:0; left:0; pointer-events:none; z-index:1000; border-radius:50%; display:none; will-change: transform; }
+  .cursor-dot{ width:6px; height:6px; margin:-3px 0 0 -3px; background: var(--gold-bright); }
+  .cursor-ring{ width:34px; height:34px; margin:-17px 0 0 -17px; border:1px solid rgba(233,199,123,.55); transition: width .25s var(--ease), height .25s var(--ease), margin .25s var(--ease), background-color .25s var(--ease), opacity .25s; }
+  .cursor-ring.is-hover{ width:58px; height:58px; margin:-29px 0 0 -29px; background: rgba(233,199,123,.08); }
+  .has-cursor .cursor-dot, .has-cursor .cursor-ring{ display:block; }
+
+  /* ============ HERO BACKDROP ============ */
+  #hero{ overflow:hidden; }
+  .hero-bg{ position:absolute; inset:0; pointer-events:none; z-index:0; }
+  .hero-bg .grid{ position:absolute; inset:0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 64px; opacity:.35; -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 65%); mask-image: radial-gradient(ellipse at 70% 40%, #000 0%, transparent 65%); }
+  .hero-bg .glow{ position:absolute; width:620px; height:620px; border-radius:50%; filter: blur(90px); opacity:.18; background: radial-gradient(circle, var(--gold) 0%, transparent 70%); top:-120px; right:-140px; animation: drift 14s ease-in-out infinite alternate; }
+  @keyframes drift{ to{ transform: translate(-120px, 120px) scale(1.15); } }
+  #hero > .container{ position:relative; z-index:1; }
+  .typed{ color: var(--gold-bright); }
+  .typed::after{ content:"|"; margin-left:2px; color: var(--gold); animation: blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+  .hero-role-line{ margin-top: 18px; font-family: var(--font-mono); font-size: 14px; color: var(--stone); min-height: 1.6em; }
+
+  /* ============ MARQUEE ============ */
+  .marquee{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); overflow:hidden; padding: 18px 0; background: var(--bg-elev); }
+  .marquee-track{ display:flex; gap: 48px; width:max-content; animation: marquee 38s linear infinite; }
+  .marquee:hover .marquee-track{ animation-play-state: paused; }
+  .marquee-track span{ font-family: var(--font-display); font-style: italic; font-size: 22px; color: var(--stone); white-space:nowrap; display:flex; align-items:center; gap:48px; }
+  .marquee-track span::after{ content:"✦"; font-style:normal; font-size:12px; color: var(--gold); }
+  @keyframes marquee{ to{ transform: translateX(-50%); } }
+
+  /* ============ WORK FILTER ============ */
+  .work-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .work-filter{ display:flex; flex-wrap:wrap; gap:8px; }
+  .work-filter button{ font-family: var(--font-mono); font-size:12px; letter-spacing:.04em; color: var(--stone); background: transparent; border:1px solid var(--line); border-radius:20px; padding:7px 14px; transition: all .3s var(--ease); }
+  .work-filter button:hover{ color: var(--ivory); border-color: var(--gold-dim); }
+  .work-filter button.active{ color:#191712; background: var(--gold); border-color: var(--gold); }
+  .work-filter .count{ opacity:.6; margin-left:6px; }
+  .work-card.is-hidden{ display:none; }
+  .work-card.pop{ animation: pop .5s var(--ease); }
+  @keyframes pop{ from{ opacity:0; transform: translateY(14px); } to{ opacity:1; transform:none; } }
+  .work-card--client{ border-color: var(--gold-dim); background: linear-gradient(160deg, var(--bg-elev), #1d1912); }
+
+  /* ============ COMMAND PALETTE ============ */
+  #cmdk{ position:fixed; inset:0; z-index:200; display:none; align-items:flex-start; justify-content:center; padding-top: 14vh; background: rgba(5,5,4,.7); backdrop-filter: blur(6px); }
+  #cmdk.open{ display:flex; }
+  .cmdk-box{ width:min(560px, 92vw); background: var(--bg-elev); border:1px solid var(--gold-dim); border-radius:8px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); overflow:hidden; animation: pop .3s var(--ease); }
+  .cmdk-box input{ width:100%; background:transparent; border:0; border-bottom:1px solid var(--line); padding:18px 20px; color: var(--ivory); font-family: var(--font-body); font-size:16px; outline:none; }
+  .cmdk-list{ max-height: 50vh; overflow-y:auto; padding:8px; }
+  .cmdk-item{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:11px 12px; border-radius:5px; color: var(--ivory); font-size:14.5px; cursor:pointer; }
+  .cmdk-item .grp{ font-family: var(--font-mono); font-size:11px; color: var(--stone-dim); }
+  .cmdk-item.sel{ background: var(--bg-elev-2); color: var(--gold-bright); }
+  .cmdk-empty{ padding:18px; color: var(--stone); font-size:14px; }
+  .cmdk-foot{ border-top:1px solid var(--line); padding:10px 16px; font-family: var(--font-mono); font-size:11px; color: var(--stone-dim); display:flex; gap:16px; }
+
+  /* ============ TOAST ============ */
+  #toast{ position:fixed; bottom:28px; left:50%; transform: translate(-50%, 20px); z-index:210; opacity:0; pointer-events:none; background: var(--bg-elev-2); border:1px solid var(--gold-dim); color: var(--ivory); font-family: var(--font-mono); font-size:12.5px; padding:12px 18px; border-radius:4px; transition: all .35s var(--ease); }
+  #toast.show{ opacity:1; transform: translate(-50%, 0); }
+  .copy-btn{ background:none; border:0; padding:0; color: var(--gold); font-family: var(--font-mono); font-size:11px; margin-left:10px; }
+  .copy-btn:hover{ color: var(--gold-bright); }
 
 </style>
 </head>
 <body>
+
+<div id="top-progress" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" aria-hidden="true"></div>
 
 <!-- ================= PRELOADER ================= -->
 <div id="preloader" aria-hidden="true">
@@ -407,11 +473,13 @@
 
 <!-- ================= HERO ================= -->
 <section id="hero">
+  <div class="hero-bg" aria-hidden="true"><div class="grid"></div><div class="glow"></div></div>
   <div class="container hero-grid">
     <div>
       <div class="eyebrow" data-edit="hero.eyebrow">MERN Stack Developer · Karachi, Pakistan</div>
       <h1 class="hero-title" data-edit="hero.title" data-edit-type="html">Full Stack,<br><em>Built Right.</em></h1>
       <p class="hero-sub" data-edit="hero.sub" data-edit-multiline="true">I build responsive, scalable web applications with MongoDB, Express, React, and Node.js — clean architecture, intuitive interfaces, and code that holds up. Currently pursuing my Higher Diploma in Software Engineering at Aptech.</p>
+      <p class="hero-role-line" aria-live="polite">&gt; <span class="typed" id="typed" data-words="building full stack MERN apps|designing REST APIs|shipping client websites|crafting responsive UIs">building full stack MERN apps</span></p>
       <div class="hero-ctas">
         <a href="#work" class="btn btn--primary">View Projects</a>
         <a href="#contact" class="btn btn--ghost">Get In Touch</a>
@@ -427,6 +495,14 @@
   <div class="scroll-cue"><span>SCROLL</span><span class="line"></span></div>
 </section>
 
+<!-- ================= TECH MARQUEE ================= -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>MongoDB</span><span>Express.js</span><span>React.js</span><span>Node.js</span><span>JavaScript</span><span>TypeScript</span><span>REST APIs</span><span>Git &amp; GitHub</span><span>Microsoft Azure</span><span>ASP.NET Core</span>
+    <span>MongoDB</span><span>Express.js</span><span>React.js</span><span>Node.js</span><span>JavaScript</span><span>TypeScript</span><span>REST APIs</span><span>Git &amp; GitHub</span><span>Microsoft Azure</span><span>ASP.NET Core</span>
+  </div>
+</div>
+
 <!-- ================= ABOUT ================= -->
 <section id="about">
   <div class="container about-grid">
@@ -439,7 +515,7 @@
       <p data-edit="about.bio1" data-edit-multiline="true">I'm a MERN Stack Developer currently pursuing the Higher Diploma in Software Engineering (HDSE II) at Aptech Computer Education. I specialize in building responsive, scalable, full stack web applications using MongoDB, Express.js, React.js, Node.js, JavaScript, HTML, CSS, Bootstrap, and Git.</p>
       <p data-edit="about.bio2" data-edit-multiline="true">I enjoy solving real-world problems through clean architecture, intuitive user experiences, and maintainable code — software that's technically robust and visually refined, while I keep expanding into new corners of the modern web.</p>
       <div class="ledger-stats">
-        <div class="ledger-row"><span>Projects Built</span><span class="leader"></span><span class="val" data-edit="about.stat1">14+</span></div>
+        <div class="ledger-row"><span>Projects Built</span><span class="leader"></span><span class="val" data-edit="about.stat1" data-count="15" data-suffix="+">15+</span></div>
         <div class="ledger-row"><span>Core Stack</span><span class="leader"></span><span class="val" data-edit="about.stat2">MERN</span></div>
         <div class="ledger-row"><span>Selected For</span><span class="leader"></span><span class="val" data-edit="about.stat3">Aptech Vision 2026</span></div>
       </div>
@@ -482,10 +558,19 @@
 <section id="work">
   <div class="container">
     <div class="eyebrow reveal">N° 03 — The Catalogue</div>
-    <h2 class="section-title reveal">Selected projects.</h2>
+    <div class="work-head">
+      <h2 class="section-title reveal">Selected projects.</h2>
+      <div class="work-filter reveal" role="tablist" aria-label="Filter projects">
+        <button class="active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button data-filter="fullstack" role="tab" aria-selected="false">Full Stack</button>
+        <button data-filter="client" role="tab" aria-selected="false">Client Work</button>
+        <button data-filter="app" role="tab" aria-selected="false">Web Apps</button>
+        <button data-filter="template" role="tab" aria-selected="false">Templates</button>
+      </div>
+    </div>
     <div class="work-grid">
 
-      <div class="work-card work-card--featured tilt reveal">
+      <div data-cat="fullstack" class="work-card work-card--featured tilt reveal">
         <span class="featured-badge">Featured</span>
         <div class="work-thumb"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div>
         <span class="work-num">No. 01</span>
@@ -495,117 +580,127 @@
         <div class="work-links"><span class="work-status">Aptech Vision 2026 Selection</span></div>
       </div>
 
-      <div class="work-card tilt reveal">
-        <div class="work-thumb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+      <div data-cat="client" class="work-card work-card--client tilt reveal">
+        <span class="featured-badge">Live · Client</span>
+        <div class="work-thumb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
         <span class="work-num">No. 02</span>
+        <h3 class="work-title" data-edit="work.15.title">CYRA — Luxury Lighting E-commerce</h3>
+        <p class="work-desc" data-edit="work.15.desc" data-edit-multiline="true">A full stack MERN e-commerce platform for a luxury lighting brand — product catalogue, customer registration and login, and a separate admin dashboard secured with server-side role checks, HttpOnly cookie sessions, and CSRF protection. Deployed on Vercel, Render, and MongoDB Atlas, with Cloudinary-hosted images and PKR pricing for the Pakistani market.</p>
+        <div class="work-tags" data-edit="work.15.tags" data-edit-type="tags"><span>React + Vite</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Tailwind CSS</span><span>Cloudinary</span></div>
+        <div class="work-links"><a href="https://cyrabyblh.vercel.app/" target="_blank" rel="noopener">Visit Live Site →</a></div>
+      </div>
+
+      <div data-cat="app" class="work-card tilt reveal">
+        <div class="work-thumb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
+        <span class="work-num">No. 03</span>
         <h3 class="work-title" data-edit="work.2.title">FocusOS</h3>
         <p class="work-desc" data-edit="work.2.desc" data-edit-multiline="true">A browser-based productivity workspace for deep-focus sessions, task tracking, and daily planning — offline-first, no login required.</p>
         <div class="work-tags" data-edit="work.2.tags" data-edit-type="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
         <div class="work-links"><a href="https://focusos-silk.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="app" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/></svg></div>
-        <span class="work-num">No. 03</span>
+        <span class="work-num">No. 04</span>
         <h3 class="work-title" data-edit="work.3.title">CreatorOS</h3>
         <p class="work-desc" data-edit="work.3.desc" data-edit-multiline="true">An 11-module content creator workspace — scripting, scheduling, analytics, and brand assets in one browser-based tool with a refined design system.</p>
         <div class="work-tags" data-edit="work.3.tags" data-edit-type="tags"><span>JavaScript</span><span>LocalStorage</span><span>Design System</span></div>
         <div class="work-links"><a href="https://creator-os-three-eta.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="app" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg></div>
-        <span class="work-num">No. 04</span>
+        <span class="work-num">No. 05</span>
         <h3 class="work-title" data-edit="work.4.title">AgencyOS</h3>
         <p class="work-desc" data-edit="work.4.desc" data-edit-multiline="true">A browser-based operations workspace for small agencies — client tracking, project pipelines, and billing views in one dashboard.</p>
         <div class="work-tags" data-edit="work.4.tags" data-edit-type="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
         <div class="work-links"><a href="https://agency-os-nine-psi.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="app" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1.5 11a2 2 0 0 1-2 1.8H7.5a2 2 0 0 1-2-1.8L4 8Z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg></div>
-        <span class="work-num">No. 05</span>
+        <span class="work-num">No. 06</span>
         <h3 class="work-title" data-edit="work.5.title">CareerOS</h3>
         <p class="work-desc" data-edit="work.5.desc" data-edit-multiline="true">A career management tool for tracking applications, interviews, and goals — with an onboarding flow and progress dashboard built for job seekers.</p>
         <div class="work-tags" data-edit="work.5.tags" data-edit-type="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
         <div class="work-links"><a href="https://career-os-theta-roan.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="app" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="1"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
-        <span class="work-num">No. 06</span>
+        <span class="work-num">No. 07</span>
         <h3 class="work-title" data-edit="work.6.title">BusinessOS</h3>
         <p class="work-desc" data-edit="work.6.desc" data-edit-multiline="true">A browser-based business operating system bundling CRM, tasks, invoicing, and analytics modules into one cohesive workspace.</p>
         <div class="work-tags" data-edit="work.6.tags" data-edit-type="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
         <div class="work-links"><a href="https://business-os-one-silk.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="app" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h9l5 5v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M14 4v5h5"/></svg></div>
-        <span class="work-num">No. 07</span>
+        <span class="work-num">No. 08</span>
         <h3 class="work-title" data-edit="work.7.title">NovaCRM</h3>
         <p class="work-desc" data-edit="work.7.desc" data-edit-multiline="true">A CRM built from scratch in vanilla JavaScript, with canvas-based charts and full contact and pipeline management.</p>
         <div class="work-tags" data-edit="work.7.tags" data-edit-type="tags"><span>JavaScript</span><span>Canvas</span><span>CRM</span></div>
         <div class="work-links"><a href="https://nova-crm-bice.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="template" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><path d="M12 3l8 5v8l-8 5-8-5V8l8-5Z"/></svg></div>
-        <span class="work-num">No. 08</span>
+        <span class="work-num">No. 09</span>
         <h3 class="work-title" data-edit="work.8.title">Wedding Template</h3>
         <p class="work-desc" data-edit="work.8.desc" data-edit-multiline="true">An elegant single-page wedding website template with RSVP, event timeline, and gallery sections.</p>
         <div class="work-tags" data-edit="work.8.tags" data-edit-type="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
         <div class="work-links"><a href="https://wedding-template-ruddy.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="app" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg></div>
-        <span class="work-num">No. 09</span>
+        <span class="work-num">No. 10</span>
         <h3 class="work-title" data-edit="work.9.title">Kanban</h3>
         <p class="work-desc" data-edit="work.9.desc" data-edit-multiline="true">A drag-and-drop kanban board for tracking tasks across custom columns, with local persistence and a clean, distraction-free layout.</p>
         <div class="work-tags" data-edit="work.9.tags" data-edit-type="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
         <div class="work-links"><a href="https://kanban-zeta-nine-68.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="app" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><path d="M6 2h9l3 3v17H6z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></div>
-        <span class="work-num">No. 10</span>
+        <span class="work-num">No. 11</span>
         <h3 class="work-title" data-edit="work.10.title">Invoicely Pro</h3>
         <p class="work-desc" data-edit="work.10.desc" data-edit-multiline="true">A browser-based invoicing tool for freelancers — client management, line-item invoices, and exportable, print-ready documents.</p>
         <div class="work-tags" data-edit="work.10.tags" data-edit-type="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
         <div class="work-links"><a href="https://invoicely-pro-rose.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="app" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-        <span class="work-num">No. 11</span>
+        <span class="work-num">No. 12</span>
         <h3 class="work-title" data-edit="work.11.title">Resume Builder</h3>
         <p class="work-desc" data-edit="work.11.desc" data-edit-multiline="true">A live resume builder with drag-to-reorder sections, instant preview, and clean export — built entirely client-side.</p>
         <div class="work-tags" data-edit="work.11.tags" data-edit-type="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
         <div class="work-links"><a href="https://resume-builder-one-blue.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="app" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="9"/></svg></div>
-        <span class="work-num">No. 12</span>
+        <span class="work-num">No. 13</span>
         <h3 class="work-title" data-edit="work.12.title">Finance Planner</h3>
         <p class="work-desc" data-edit="work.12.desc" data-edit-multiline="true">A 10-module personal finance planner — budgeting, savings goals, and spend tracking, wrapped in a warm terracotta design system.</p>
         <div class="work-tags" data-edit="work.12.tags" data-edit-type="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
         <div class="work-links"><a href="https://finance-planner-tau-umber.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="app" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v3M16 3v3"/><path d="M8 14h2M14 14h2M8 17h2"/></svg></div>
-        <span class="work-num">No. 13</span>
+        <span class="work-num">No. 14</span>
         <h3 class="work-title" data-edit="work.13.title">Premium Planner</h3>
         <p class="work-desc" data-edit="work.13.desc" data-edit-multiline="true">An 11-module browser-based planner covering goals, habits, calendar, and notes in one unified, offline-first workspace.</p>
         <div class="work-tags" data-edit="work.13.tags" data-edit-type="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
         <div class="work-links"><a href="https://premium-planner-qlry.vercel.app/" target="_blank" rel="noopener">Live Demo →</a></div>
       </div>
 
-      <div class="work-card tilt reveal">
+      <div data-cat="template" class="work-card tilt reveal">
         <div class="work-thumb"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="9" r="3"/><path d="M7 18c0-2.8 2.2-4 5-4s5 1.2 5 4"/></svg></div>
-        <span class="work-num">No. 14</span>
+        <span class="work-num">No. 15</span>
         <h3 class="work-title" data-edit="work.14.title">Premium Portfolio</h3>
         <p class="work-desc" data-edit="work.14.desc" data-edit-multiline="true">This site — a premium, single-file portfolio template with ledger-style navigation, tilt interactions, and a live in-browser content editor.</p>
         <div class="work-tags" data-edit="work.14.tags" data-edit-type="tags"><span>JavaScript</span><span>HTML5</span><span>CSS3</span></div>
@@ -669,9 +764,10 @@
         <h2 class="section-title" data-edit="contact.title">Let's build something together.</h2>
         <p data-edit="contact.desc" data-edit-multiline="true">Open to internships, junior developer roles, and freelance projects. Tell me about what you're building.</p>
         <div class="info-list">
-          <div class="row"><span class="k">Email</span><span class="v" data-edit="contact.email">masad43255234@gmail.com</span></div>
+          <div class="row"><span class="k">Email</span><span class="v"><span data-edit="contact.email" id="email-text">masad43255234@gmail.com</span><button type="button" class="copy-btn" data-copy="masad43255234@gmail.com">[copy]</button></span></div>
           <div class="row"><span class="k">Phone</span><span class="v" data-edit="contact.phone">+92 301 4666355</span></div>
           <div class="row"><span class="k">Location</span><span class="v" data-edit="contact.location">Karachi, Pakistan — GMT+5</span></div>
+          <div class="row"><span class="k">Local Time</span><span class="v" id="local-time">—</span></div>
           <div class="row"><span class="k">LinkedIn</span><span class="v" data-edit="contact.linkedin">linkedin.com/in/muhammad-asad-634800340</span></div>
           <div class="row"><span class="k">Availability</span><span class="v" data-edit="contact.availability">Open to internships & junior roles</span></div>
         </div>
@@ -698,7 +794,7 @@
           <textarea id="message" name="message" required placeholder="A few lines about the project, timeline, and budget."></textarea>
         </div>
         <button type="submit" class="btn btn--primary">Send Inquiry</button>
-        <div id="form-success">✓ Inquiry received — I'll be in touch within 48 hours.</div>
+        <div id="form-success">✓ Your email app is opening with the inquiry ready to send.</div>
       </form>
     </div>
   </div>
@@ -711,9 +807,20 @@
       <a href="https://www.linkedin.com/in/muhammad-asad-634800340" target="_blank" rel="noopener" aria-label="LinkedIn">LinkedIn</a>
       <a href="mailto:masad43255234@gmail.com" aria-label="Email">Email</a>
     </div>
+    <button type="button" class="kbd-hint" id="cmdk-open" aria-label="Open quick navigation">⌘K / Ctrl+K — Quick nav</button>
     <a href="#hero" class="back-top">Back to top ↑</a>
   </div>
 </footer>
+
+<!-- ================= COMMAND PALETTE ================= -->
+<div id="cmdk" role="dialog" aria-modal="true" aria-label="Quick navigation">
+  <div class="cmdk-box">
+    <input id="cmdk-input" type="text" placeholder="Jump to a section, project, or action…" autocomplete="off" aria-controls="cmdk-list">
+    <div class="cmdk-list" id="cmdk-list" role="listbox"></div>
+    <div class="cmdk-foot"><span>↑↓ navigate</span><span>↵ open</span><span>esc close</span></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -814,14 +921,180 @@
     });
   }
 
-  /* contact form fake submit */
+  /* toast */
+  var toastEl = document.getElementById('toast'), toastT;
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+  var EMAIL = 'masad43255234@gmail.com';
+  function copyText(t){
+    if(navigator.clipboard){ navigator.clipboard.writeText(t).then(function(){ toast('✓ Copied: ' + t); }, function(){ toast(t); }); }
+    else { toast(t); }
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){
+    b.addEventListener('click', function(){ copyText(b.getAttribute('data-copy')); });
+  });
+
+  /* contact form: opens the visitor's mail app with the inquiry filled in */
   var form = document.getElementById('contact-form');
   var success = document.getElementById('form-success');
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    // REPLACE: send `form` data to Formspree / EmailJS / your API here.
+    var d = new FormData(form);
+    var subject = 'Portfolio inquiry — ' + d.get('type') + ' — ' + d.get('name');
+    var body = d.get('message') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')';
+    window.location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     success.classList.add('show');
     form.reset();
+  });
+
+  /* typewriter */
+  var typed = document.getElementById('typed');
+  if(typed && !reduced){
+    var words = typed.getAttribute('data-words').split('|'), wi = 0, ci = words[0].length, del = true;
+    (function tick(){
+      var w = words[wi];
+      ci += del ? -1 : 1;
+      typed.textContent = w.slice(0, ci);
+      var wait = del ? 35 : 70;
+      if(!del && ci === w.length){ del = true; wait = 1800; }
+      else if(del && ci === 0){ del = false; wi = (wi + 1) % words.length; w = words[wi]; wait = 300; }
+      setTimeout(tick, wait);
+    })();
+  }
+
+  /* count-up stats */
+  var countIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el = e.target, end = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', t0 = null;
+      countIO.unobserve(el);
+      if(reduced) return;
+      (function step(ts){
+        if(!t0) t0 = ts;
+        var p = Math.min(1, (ts - t0) / 1200);
+        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf;
+        if(p < 1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }, { threshold: .6 });
+  document.querySelectorAll('[data-count]').forEach(function(el){ countIO.observe(el); });
+
+  /* project filter */
+  var cards = document.querySelectorAll('.work-card');
+  var filterBtns = document.querySelectorAll('.work-filter button');
+  filterBtns.forEach(function(btn){
+    var f = btn.getAttribute('data-filter');
+    var n = f === 'all' ? cards.length : document.querySelectorAll('.work-card[data-cat="' + f + '"]').length;
+    btn.insertAdjacentHTML('beforeend', '<span class="count">' + n + '</span>');
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+      cards.forEach(function(c){
+        var show = f === 'all' || c.getAttribute('data-cat') === f;
+        c.classList.toggle('is-hidden', !show);
+        c.classList.add('is-visible');
+        if(show && !reduced){ c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); }
+      });
+    });
+  });
+
+  /* top progress bar */
+  var topBar = document.getElementById('top-progress');
+  document.addEventListener('scroll', function(){
+    requestAnimationFrame(function(){
+      var h = document.documentElement;
+      topBar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, h.scrollTop / (h.scrollHeight - h.clientHeight))) + ')';
+    });
+  }, { passive: true });
+
+  /* custom cursor + magnetic buttons (desktop, fine pointer only) */
+  if(!reduced && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+    document.documentElement.classList.add('has-cursor');
+    var dot = document.querySelector('.cursor-dot'), ring = document.querySelector('.cursor-ring');
+    var mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    document.addEventListener('mousemove', function(e){
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+    });
+    (function loop(){
+      rx += (mx - rx) * .18; ry += (my - ry) * .18;
+      ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+      requestAnimationFrame(loop);
+    })();
+    document.addEventListener('mouseover', function(e){
+      ring.classList.toggle('is-hover', !!e.target.closest('a, button, .work-card, input, select, textarea'));
+    });
+    document.querySelectorAll('.btn').forEach(function(b){
+      b.addEventListener('mousemove', function(e){
+        var r = b.getBoundingClientRect();
+        b.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .25) + 'px,' + ((e.clientY - r.top - r.height / 2) * .35) + 'px)';
+      });
+      b.addEventListener('mouseleave', function(){ b.style.transform = ''; });
+    });
+  }
+
+  /* Karachi local time */
+  var timeEl = document.getElementById('local-time');
+  function updateTime(){
+    try{
+      timeEl.textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit' }) + ' in Karachi';
+    }catch(err){}
+  }
+  updateTime(); setInterval(updateTime, 30000);
+
+  /* command palette */
+  var cmdk = document.getElementById('cmdk'), cmdInput = document.getElementById('cmdk-input'), cmdList = document.getElementById('cmdk-list');
+  var items = [];
+  ['hero:Home','about:About','skills:Skills','work:Projects','experience:Experience','education:Education','contact:Contact'].forEach(function(s){
+    var p = s.split(':');
+    items.push({ label: p[1], grp: 'Section', run: function(){ document.getElementById(p[0]).scrollIntoView(); } });
+  });
+  cards.forEach(function(c){
+    var title = c.querySelector('.work-title').textContent;
+    var link = c.querySelector('.work-links a');
+    items.push({ label: title, grp: link ? 'Open live ↗' : 'Project', run: function(){
+      if(link) window.open(link.href, '_blank', 'noopener');
+      else c.scrollIntoView({ block: 'center' });
+    }});
+  });
+  items.push({ label: 'Copy email address', grp: 'Action', run: function(){ copyText(EMAIL); } });
+  items.push({ label: 'Download CV', grp: 'Action', run: function(){ window.location.href = 'Muhammad-Asad-Resume.pdf'; } });
+  items.push({ label: 'LinkedIn profile', grp: 'Action', run: function(){ window.open('https://www.linkedin.com/in/muhammad-asad-634800340', '_blank', 'noopener'); } });
+
+  var filtered = [], sel = 0, lastFocus = null;
+  function render(){
+    var q = cmdInput.value.trim().toLowerCase();
+    filtered = items.filter(function(i){ return (i.label + ' ' + i.grp).toLowerCase().indexOf(q) !== -1; });
+    sel = Math.min(sel, Math.max(0, filtered.length - 1));
+    cmdList.innerHTML = filtered.length ? '' : '<div class="cmdk-empty">No results.</div>';
+    filtered.forEach(function(it, i){
+      var el = document.createElement('div');
+      el.className = 'cmdk-item' + (i === sel ? ' sel' : '');
+      el.setAttribute('role', 'option');
+      el.setAttribute('aria-selected', i === sel);
+      el.innerHTML = '<span></span><span class="grp"></span>';
+      el.children[0].textContent = it.label; el.children[1].textContent = it.grp;
+      el.addEventListener('mousemove', function(){ if(sel !== i){ sel = i; render(); } });
+      el.addEventListener('click', function(){ choose(i); });
+      cmdList.appendChild(el);
+    });
+    var s = cmdList.querySelector('.sel'); if(s) s.scrollIntoView({ block: 'nearest' });
+  }
+  function openCmd(){ lastFocus = document.activeElement; cmdk.classList.add('open'); cmdInput.value = ''; sel = 0; render(); cmdInput.focus(); }
+  function closeCmd(){ cmdk.classList.remove('open'); if(lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function choose(i){ var it = filtered[i]; closeCmd(); if(it) it.run(); }
+  document.getElementById('cmdk-open').addEventListener('click', openCmd);
+  cmdk.addEventListener('click', function(e){ if(e.target === cmdk) closeCmd(); });
+  cmdInput.addEventListener('input', function(){ sel = 0; render(); });
+  document.addEventListener('keydown', function(e){
+    if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); cmdk.classList.contains('open') ? closeCmd() : openCmd(); return; }
+    if(!cmdk.classList.contains('open')) return;
+    if(e.key === 'Escape'){ closeCmd(); }
+    else if(e.key === 'ArrowDown'){ e.preventDefault(); sel = (sel + 1) % Math.max(1, filtered.length); render(); }
+    else if(e.key === 'ArrowUp'){ e.preventDefault(); sel = (sel - 1 + filtered.length) % Math.max(1, filtered.length); render(); }
+    else if(e.key === 'Enter'){ e.preventDefault(); choose(sel); }
   });
 
   /* footer year */
